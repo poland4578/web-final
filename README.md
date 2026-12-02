@@ -17,7 +17,7 @@
 | API | 제공기관 | 대표 요청 주소(키 자리는 KEY) | 키 이름 | 쓰는 페이지 |
 |---|---|---|---|---|
 | TMDB | | | [91d78ad55e30253da345a088068c371a ](https://api.themoviedb.org/3/movie/now_playing?api_key=KEY&language=ko-KR)| 보드, 상세, 박스오피스(포스터) |
-| KOBIS | 영화진흥위원회 | | ad389b0dffc2fbefee5299e24381c6e9 | 박스오피스 |
+| KOBIS | 영화진흥위원회 | | [ad389b0dffc2fbefee5299e24381c6e9](http://kobis.or.kr) | 박스오피스 |
 
 ## 기능 확인표
 | 기능 | 상태(완성, 일부, 없음) | 시연 방법 |
