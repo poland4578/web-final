@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>게임 검색</title>
+  <link rel="stylesheet" href="../../common.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <h1>게임 검색</h1>
+    <p class="intro">게임 제목을 검색하고 평점, 출시일, 장르와 플랫폼을 확인하세요.</p>
+    <form id="search-form" class="toolbar">
+      <label for="q">게임 제목</label>
+      <input id="q" type="search" placeholder="예: Red Dead Redemption 2">
+      <button type="submit">검색</button>
+      <label for="sort">정렬</label>
+      <select id="sort">
+        <option value="">기본순</option>
+        <option value="-rating">평점순</option>
+        <option value="-released">최신순</option>
+        <option value="name">제목순</option>
+      </select>
+    </form>
+    <section id="result" class="result" aria-label="게임 목록"></section>
+    <div class="pagination">
+      <button id="prev" type="button" disabled>이전</button>
+      <span id="page-number" aria-live="polite"></span>
+      <button id="next" type="button" disabled>다음</button>
+    </div>
+  </main>
+  <footer id="site-footer"><p>게임 정보 및 이미지: <a href="https://rawg.io/">RAWG</a></p></footer>
+  <script src="../../config.js"></script>
+  <script src="keys.js"></script>
+  <script src="../../common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
