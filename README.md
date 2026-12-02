@@ -18,7 +18,7 @@
 |---|---|---|---|---|
 | TMDB | | | TMDB_KEY | 보드, 상세, 박스오피스(포스터) |
 | KOBIS | 영화진흥위원회 | | KOBIS_KEY | 박스오피스 |
-| RAWG | RAWG | https://api.rawg.io/api/games?key=KEY&page_size=12 | RAWG_KEY | https://rawg.io/apidocs |
+| RAWG | RAWG | https://api.rawg.io/api/games?key=KEY&page_size=12 | RAWG_KEY | 플러스원 |
 
 ## 기능 확인표
 | 기능 | 상태(완성, 일부, 없음) | 시연 방법 |
@@ -49,4 +49,4 @@
 - 고친 것 1개 :
 
 ## 생성형 AI 사용 내역 (없으면 "없음")
-- 날짜, 질문 요지, 답변 요약, 채택 여부, 관련 파일 : 배경화면 컬러 추천
+- 날짜, 질문 요지, 답변 요약, 채택 여부, 관련 파일 : 배경화면 컬러 추천, 일부 코드 수정
