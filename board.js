@@ -75,14 +75,13 @@ function renderCards(list) {
 
 // getView : 없음 ⇒ 검색 ⇒ 정렬 순서로 만든 새 배열(#3의 보기 필터 줄은 뺌: TMDB 영화는 모두 같은 종류)
 function getView() {
-  const keyword = document.getElementById("q").value;
   const key = document.getElementById("sort").value;
-  const list = search(movies, keyword);
+  const list = movies;
   return sortBy(list, key, key !== "title");
 }
 // refresh : 없음 ⇒ 지금 조건으로 다시 그리기(그대로)
 function refresh() {
-  renderCards(getView());
+  if (!loading) renderCards(getView());
 }
 // toggleLike : 영화 id ⇒ 찜 배열에 넣거나 빼고 저장한 뒤 다시 그리기
 function toggleLike(id) {                          // 바꿀 곳 3: 제목 대신 id
@@ -96,20 +95,43 @@ function toggleLike(id) {                          // 바꿀 곳 3: 제목 대�
 // 그리기 코드는 detail.js로 옮겼습니다.
 
 // ===== 불러오기(스타터의 기본형을 #3 구조에 맞게) =====
-async function loadNowPlaying() {
+let requestNumber = 0;
+let loading = false;
+async function loadNowPlaying(keyword = "") {
+  const request = ++requestNumber;
+  loading = true;
+  board.innerHTML = "";
   setState(board, "loading", "영화 목록을 불러오는 중입니다.");
   try {
-    const data = await fetchJSON(tmdbUrl("movie/now_playing", { region: "KR" }));
+    const url = keyword ? tmdbUrl("search/movie", { query: keyword }) : tmdbUrl("movie/now_playing", { region: "KR" });
+    const data = await fetchJSON(url);
+    if (request !== requestNumber) return;
+    loading = false;
     setState(board, "done", "");
     movies = data.results.map(toMovie);            // 바꿀 곳 1
     refresh();
   } catch (err) {
+    if (request !== requestNumber) return;
+    loading = false;
+    movies = [];
     setState(board, "error", "목록을 불러오지 못했습니다(" + err.message + ")");
   }
 }
 
 // ===== 이벤트 : 렌더 함수 밖에서 한 번씩만(그대로) =====
-document.getElementById("q").addEventListener("input", refresh);
+function submitSearch() {
+  loadNowPlaying(document.getElementById("q").value.trim());
+}
+document.getElementById("q").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.isComposing) submitSearch();
+});
+document.getElementById("searchButton").addEventListener("click", submitSearch);
+document.getElementById("clearLikes").addEventListener("click", () => {
+  liked.length = 0;
+  saveLiked(liked);
+  document.getElementById("likeCount").textContent = 0;
+  refresh();
+});
 document.getElementById("sort").addEventListener("change", refresh);
 board.addEventListener("click", (e) => {
   const card = e.target.closest(".card");
@@ -123,9 +145,5 @@ board.addEventListener("click", (e) => {
   if (getParam("sample") === "1") url += "&sample=1";   // ?sample=1로 연 보드면 상세도 샘플 모드로
   location.href = url;
 });
-
-// ===== 여기부터 내 몫(교수 참고 보드에는 코드가 없습니다) =====
-// TODO 필수 2: 검색창에서 Enter를 치면 검색어로 search/movie를 불러와 movies를 바꾸고 다시 그리기
-// TODO 필수 5: index.html에 만든 찜 모두 지우기 버튼을 누르면 찜 배열을 비우고 저장한 뒤 다시 그리기
 
 loadNowPlaying();

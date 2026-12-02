@@ -16,8 +16,9 @@
 
     <!-- #3에서 옮겨 온 도구 막대(실습과제 #3 index.html의 툴바, 교수 참고 보드) -->
     <div class="toolbar">
-      <!-- TODO 필수 2: 검색창에서 Enter를 치면 검색어로 search/movie를 다시 불러오기(지금은 글자를 칠 때마다 받은 목록 안에서만 거름, #3 그대로) -->
-      <input id="q" type="search" placeholder="영화 제목 검색">
+      
+      <button id="searchButton" type="button">검색</button>
+      <input id="q" aria-label="영화 제목" type="search" placeholder="영화 제목 검색">
       <!-- #3의 보기 라디오(전체, 내 영화, 박스오피스)는 뺐습니다: TMDB 영화는 모두 같은 종류 -->
       <label for="sort">정렬</label>
       <!-- 최신 개봉순은 #3의 year 대신 date(개봉일)로 정렬합니다: 상영 중 영화는 거의 모두 같은 해라서 -->
@@ -27,7 +28,7 @@
         <option value="title">제목 가나다순</option>
       </select>
       <p><span id="count"></span>, 찜 <span id="likeCount">0</span>편</p>
-      <!-- TODO 필수 5: 찜 모두 지우기 버튼 <button type="button"> 만들기 -->
+      <button id="clearLikes" type="button">찜 모두 지우기</button>
     </div>
 
     <!-- 상태 문구(로딩, 빈 결과, 오류)는 setState가 보드 바로 위에 만들어 넣습니다 -->

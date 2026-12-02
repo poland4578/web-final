@@ -30,14 +30,18 @@ async function loadDetail() {
     let rating = "평점 없음";
     if (movie.rating > 0) rating = "평점 " + movie.rating.toFixed(1);
     // 줄거리가 비면 toMovie가 "줄거리 정보가 없습니다."를 넣어 줍니다
+    const genres = (data.genres || []).map(g => g.name).join(", ") || "정보 없음";
+    const runtime = data.runtime > 0 ? data.runtime + "분" : "정보 없음";
     detail.innerHTML = `
       ${poster}
       <div class="info">
         <h1>${escapeHTML(movie.title)}</h1>
         <p class="meta">${escapeHTML(date)}, ${rating}</p>
+        <p>장르: ${escapeHTML(genres)}</p>
+        <p>상영시간: ${escapeHTML(runtime)}</p>
+        <h2>줄거리</h2>
         <p>${escapeHTML(movie.overview)}</p>
       </div>`;
-    // TODO 필수 4: 목록에 없던 정보 2개 이상을 여기에 더하기(장르 data.genres, 상영시간 data.runtime 등)
   } catch (err) {
     setState(detail, "error", "영화 정보를 불러오지 못했습니다(" + err.message + ")");
   }

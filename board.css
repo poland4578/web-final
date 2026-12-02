@@ -98,3 +98,6 @@
 .like.liked {
   color: var(--error);
 }
+
+:root {--bg: #101722; --surface: #1b2635;--text: #f0f3f8;--muted: #b2bdcd;--line: #36465a;--accent: #f2b765;--badge: #34445b; --error: #ff8181;--banner: #59431e;}
+button, input, select { max-width: 100%; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
